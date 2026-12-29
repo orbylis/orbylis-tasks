@@ -77,7 +77,7 @@ public class Tasks.MainWindow : Gtk.ApplicationWindow {
         add_tasklist_popover = new Gtk.Popover () {
             child = add_tasklist_box
         };
-        add_tasklist_popover.add_css_class (Granite.STYLE_CLASS_MENU);
+        add_tasklist_popover.add_css_class ("menu");
 
         var add_list_label = new Gtk.Label (_("Add Task List…"));
 
@@ -103,7 +103,7 @@ public class Tasks.MainWindow : Gtk.ApplicationWindow {
         };
         sidebar.add_top_bar (sidebar_header);
         sidebar.add_bottom_bar (actionbar);
-        sidebar.add_css_class (Granite.STYLE_CLASS_SIDEBAR);
+        sidebar.add_css_class ("sidebar");
 
         list_view_stack = new Gtk.Stack ();
 
@@ -304,7 +304,7 @@ public class Tasks.MainWindow : Gtk.ApplicationWindow {
             };
 
             unowned var trash_button = message_dialog.add_button (_("Delete Anyway"), Gtk.ResponseType.YES);
-            trash_button.add_css_class (Granite.STYLE_CLASS_DESTRUCTIVE_ACTION);
+            trash_button.add_css_class ("destructive-action");
 
             message_dialog.response.connect ((response) => {
                 if (response == Gtk.ResponseType.YES) {

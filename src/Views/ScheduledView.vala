@@ -69,12 +69,12 @@ public class Tasks.ScheduledView : Granite.Bin {
             ellipsize = END,
             xalign = 0
         };
-        scheduled_title.add_css_class (Granite.STYLE_CLASS_H1_LABEL);
-        scheduled_title.add_css_class (Granite.STYLE_CLASS_ACCENT);
+        scheduled_title.add_css_class ("title-1");
+        scheduled_title.add_css_class ("accent");
 
         var placeholder = new Gtk.Label (_("No Tasks"));
-        placeholder.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
-        placeholder.add_css_class (Granite.STYLE_CLASS_H2_LABEL);
+        placeholder.add_css_class ("dim-label");
+        placeholder.add_css_class ("title-2");
 
         task_list = new Gtk.ListBox () {
             selection_mode = MULTIPLE,
@@ -83,7 +83,7 @@ public class Tasks.ScheduledView : Granite.Bin {
         task_list.set_placeholder (placeholder);
         task_list.set_sort_func (sort_function);
         task_list.set_header_func (header_function);
-        task_list.add_css_class (Granite.STYLE_CLASS_BACKGROUND);
+        task_list.add_css_class ("background");
 
         var scrolled_window = new Gtk.ScrolledWindow () {
             child = task_list,

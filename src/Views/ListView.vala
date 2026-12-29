@@ -28,8 +28,8 @@ public class Tasks.ListView : Granite.Bin {
         editable_title = new Widgets.EditableLabel () {
             hexpand = true
         };
-        editable_title.add_css_class (Granite.STYLE_CLASS_H1_LABEL);
-        editable_title.add_css_class (Granite.STYLE_CLASS_ACCENT);
+        editable_title.add_css_class ("title-1");
+        editable_title.add_css_class ("accent");
 
         var list_settings_popover = new Tasks.Widgets.ListSettingsPopover (source);
 
@@ -44,13 +44,13 @@ public class Tasks.ListView : Granite.Bin {
             ),
             valign = CENTER
         };
-        settings_button.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
+        settings_button.add_css_class ("dim-label");
 
         add_task_list = new Gtk.ListBox () {
             selection_mode = SINGLE,
             activate_on_single_click = true
         };
-        add_task_list.add_css_class (Granite.STYLE_CLASS_BACKGROUND);
+        add_task_list.add_css_class ("background");
 
         var add_task_row = new Tasks.Widgets.TaskRow.for_source (source);
         add_task_row.unselect.connect (on_row_unselect);
@@ -79,8 +79,8 @@ public class Tasks.ListView : Granite.Bin {
         add_task_list.append (add_task_row);
 
         var placeholder = new Gtk.Label (_("No Tasks"));
-        placeholder.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
-        placeholder.add_css_class (Granite.STYLE_CLASS_H2_LABEL);
+        placeholder.add_css_class ("dim-label");
+        placeholder.add_css_class ("title-2");
 
         task_list = new Gtk.ListBox () {
             selection_mode = MULTIPLE,
@@ -88,7 +88,7 @@ public class Tasks.ListView : Granite.Bin {
         };
         task_list.set_placeholder (placeholder);
         task_list.set_sort_func (sort_function);
-        task_list.add_css_class (Granite.STYLE_CLASS_BACKGROUND);
+        task_list.add_css_class ("background");
 
         var scrolled_window = new Gtk.ScrolledWindow () {
             child = task_list,

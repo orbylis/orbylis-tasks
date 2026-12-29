@@ -181,7 +181,7 @@ public class Tasks.Widgets.TaskRow : Gtk.ListBoxRow {
             lines = 1,
             ellipsize = Pango.EllipsizeMode.END
         };
-        description_label.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
+        description_label.add_css_class ("dim-label");
 
         // Should not use a transition that varies the width else label aligning and ellipsizing is incorrect.
         description_label_revealer = new Gtk.Revealer () {
@@ -221,7 +221,7 @@ public class Tasks.Widgets.TaskRow : Gtk.ListBoxRow {
         var cancel_button = new Gtk.Button.with_label (_("Cancel"));
 
         var save_button = new Gtk.Button.with_label (created ? _("Save Changes") : _("Add Task"));
-        save_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        save_button.add_css_class ("suggested-action");
 
         var right_buttons_box = new Gtk.Box (HORIZONTAL, 6) {
             hexpand = true,
@@ -262,7 +262,7 @@ public class Tasks.Widgets.TaskRow : Gtk.ListBoxRow {
         child = revealer;
 
         add_css_class ("task");
-        add_css_class (Granite.STYLE_CLASS_ROUNDED);
+        add_css_class ("rounded");
 
         if (created) {
             check.show ();
@@ -271,7 +271,7 @@ public class Tasks.Widgets.TaskRow : Gtk.ListBoxRow {
             var delete_button = new Gtk.Button.with_label (_("Delete Task")) {
                 halign = START
             };
-            delete_button.add_css_class (Granite.STYLE_CLASS_DESTRUCTIVE_ACTION);
+            delete_button.add_css_class ("destructive-action");
 
             button_box.prepend (delete_button);
 
@@ -388,10 +388,10 @@ public class Tasks.Widgets.TaskRow : Gtk.ListBoxRow {
 
         if (value) {
             grid.add_css_class ("collapsed");
-            grid.add_css_class (Granite.STYLE_CLASS_CARD);
+            grid.add_css_class ("card");
             summary_entry.has_frame = true;
         } else {
-            grid.remove_css_class (Granite.STYLE_CLASS_CARD);
+            grid.remove_css_class ("card");
             grid.remove_css_class ("collapsed");
             summary_entry.has_frame = false;
         }
@@ -414,10 +414,10 @@ public class Tasks.Widgets.TaskRow : Gtk.ListBoxRow {
             completed = false;
             check.active = completed;
             summary_entry.text = "";
-            summary_entry.remove_css_class (Granite.STYLE_CLASS_DIM_LABEL);
+            summary_entry.remove_css_class ("dim-label");
             summary_entry.has_frame = true;
             task_detail_revealer.reveal_child = false;
-            task_detail_revealer.remove_css_class (Granite.STYLE_CLASS_DIM_LABEL);
+            task_detail_revealer.remove_css_class ("dim-label");
 
             due_datetime_popover_revealer.reveal_child = false;
             location_popover_revealer.reveal_child = false;
@@ -441,11 +441,11 @@ public class Tasks.Widgets.TaskRow : Gtk.ListBoxRow {
             summary_entry.text = ical_task.get_summary () == null ? "" : ical_task.get_summary ();
 
             if (completed) {
-                summary_entry.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
-                task_detail_revealer.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
+                summary_entry.add_css_class ("dim-label");
+                task_detail_revealer.add_css_class ("dim-label");
             } else {
-                summary_entry.remove_css_class (Granite.STYLE_CLASS_DIM_LABEL);
-                task_detail_revealer.remove_css_class (Granite.STYLE_CLASS_DIM_LABEL);
+                summary_entry.remove_css_class ("dim-label");
+                task_detail_revealer.remove_css_class ("dim-label");
             }
 
             if (ical_task.get_due ().is_null_time ()) {
@@ -547,12 +547,12 @@ public class Tasks.Widgets.TaskRow : Gtk.ListBoxRow {
     private void on_drag_begin (Gdk.Drag drag) {
         drag_source.set_icon (new Gtk.WidgetPaintable (this), drag_offset_x, drag_offset_y);
 
-        had_cards_class = has_css_class (Granite.STYLE_CLASS_CARD);
+        had_cards_class = has_css_class ("card");
         is_canceled = false;
 
         add_css_class ("drag-active");
         if (had_cards_class) {
-            remove_css_class (Granite.STYLE_CLASS_CARD);
+            remove_css_class ("card");
         }
     }
 
@@ -566,7 +566,7 @@ public class Tasks.Widgets.TaskRow : Gtk.ListBoxRow {
         if (is_canceled) {
             remove_css_class ("drag-active");
             if (had_cards_class) {
-                add_css_class (Granite.STYLE_CLASS_CARD);
+                add_css_class ("card");
             }
         } else {
             ((Gtk.ListBox) parent).remove (this);
