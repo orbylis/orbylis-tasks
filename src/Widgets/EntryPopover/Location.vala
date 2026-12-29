@@ -74,7 +74,7 @@ public class Tasks.Widgets.EntryPopover.Location : Generic<Tasks.Location?> {
         var mode_box = new Gtk.Box (HORIZONTAL, 0);
         mode_box.append (arriving_button);
         mode_box.append (leaving_button);
-        mode_box.add_css_class (Granite.STYLE_CLASS_LINKED);
+        mode_box.add_css_class ("linked");
 
         search_entry = new Gtk.SearchEntry () {
             placeholder_text = _("John Smith OR Example St."),

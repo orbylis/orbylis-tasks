@@ -24,61 +24,61 @@ public class Tasks.Widgets.ListSettingsPopover : Gtk.Popover {
 
     construct {
         color_button_blue = new Gtk.CheckButton ();
-        color_button_blue.add_css_class (Granite.STYLE_CLASS_COLOR_BUTTON);
+        color_button_blue.add_css_class ("color-button");
         color_button_blue.add_css_class ("blue");
 
         color_button_mint = new Gtk.CheckButton () {
             group = color_button_blue
         };
-        color_button_mint.add_css_class (Granite.STYLE_CLASS_COLOR_BUTTON);
+        color_button_mint.add_css_class ("color-button");
         color_button_mint.add_css_class ("mint");
 
         color_button_green = new Gtk.CheckButton () {
             group = color_button_blue
         };
-        color_button_green.add_css_class (Granite.STYLE_CLASS_COLOR_BUTTON);
+        color_button_green.add_css_class ("color-button");
         color_button_green.add_css_class ("green");
 
         color_button_yellow = new Gtk.CheckButton () {
             group = color_button_blue
         };
-        color_button_yellow.add_css_class (Granite.STYLE_CLASS_COLOR_BUTTON);
+        color_button_yellow.add_css_class ("color-button");
         color_button_yellow.add_css_class ("yellow");
 
         color_button_orange = new Gtk.CheckButton () {
             group = color_button_blue
         };
-        color_button_orange.add_css_class (Granite.STYLE_CLASS_COLOR_BUTTON);
+        color_button_orange.add_css_class ("color-button");
         color_button_orange.add_css_class ("orange");
 
         color_button_red = new Gtk.CheckButton () {
             group = color_button_blue
         };
-        color_button_red.add_css_class (Granite.STYLE_CLASS_COLOR_BUTTON);
+        color_button_red.add_css_class ("color-button");
         color_button_red.add_css_class ("red");
 
         color_button_pink = new Gtk.CheckButton () {
             group = color_button_blue
         };
-        color_button_pink.add_css_class (Granite.STYLE_CLASS_COLOR_BUTTON);
+        color_button_pink.add_css_class ("color-button");
         color_button_pink.add_css_class ("pink");
 
         color_button_purple = new Gtk.CheckButton () {
             group = color_button_blue
         };
-        color_button_purple.add_css_class (Granite.STYLE_CLASS_COLOR_BUTTON);
+        color_button_purple.add_css_class ("color-button");
         color_button_purple.add_css_class ("purple");
 
         color_button_brown = new Gtk.CheckButton () {
             group = color_button_blue
         };
-        color_button_brown.add_css_class (Granite.STYLE_CLASS_COLOR_BUTTON);
+        color_button_brown.add_css_class ("color-button");
         color_button_brown.add_css_class ("brown");
 
         color_button_slate = new Gtk.CheckButton () {
             group = color_button_blue
         };
-        color_button_slate.add_css_class (Granite.STYLE_CLASS_COLOR_BUTTON);
+        color_button_slate.add_css_class ("color-button");
         color_button_slate.add_css_class ("slate");
 
         color_button_none = new Gtk.CheckButton () {
@@ -110,7 +110,7 @@ public class Tasks.Widgets.ListSettingsPopover : Gtk.Popover {
             action_name = MainWindow.ACTION_PREFIX + MainWindow.ACTION_DELETE_SELECTED_LIST,
             text = _("Delete List…")
         };
-        delete_list_menuitem.add_css_class (Granite.STYLE_CLASS_DESTRUCTIVE_ACTION);
+        delete_list_menuitem.add_css_class ("destructive-action");
 
         var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
             margin_top = 3,
