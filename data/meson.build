@@ -36,3 +36,12 @@ i18n.merge_file(
     install: true,
     install_dir: get_option('datadir') / 'metainfo',
 )
+
+service = configuration_data()
+service.set('bindir', get_option('prefix') / get_option('bindir'))
+configure_file(
+    input: 'tasks.service.in',
+    output: meson.project_name() + '.service',
+    configuration: service,
+    install_dir: get_option('datadir') / 'dbus-1' / 'services'
+)

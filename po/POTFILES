@@ -11,3 +11,4 @@ src/Widgets/ListSettingsPopover.vala
 src/Widgets/ScheduledRow.vala
 src/Widgets/SourceRow.vala
 src/Widgets/TaskRow.vala
+src/AssistantTools.vala

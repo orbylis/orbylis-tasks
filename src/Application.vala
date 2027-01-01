@@ -51,6 +51,15 @@ public class Tasks.Application : Gtk.Application {
         add_main_option_entries (OPTIONS);
     }
 
+    private AssistantTools assistant_tools = new AssistantTools ();
+
+    // Exported before the name is owned, so the call that started the app finds it
+    protected override bool dbus_register (DBusConnection connection, string object_path) throws Error {
+        base.dbus_register (connection, object_path);
+        assistant_tools.export (this, connection);
+        return true;
+    }
+
     protected override void startup () {
         base.startup ();
 

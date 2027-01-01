@@ -31,6 +31,7 @@ libical_dep = dependency('libical-glib')
 tasks_deps = [
     dependency('glib-2.0', version: '>=2.68'),
     dependency('gobject-2.0'),
+    dependency('json-glib-1.0'),
     dependency('granite-9', version: '>=9.0.0'),
     dependency('gtk4', version: '>=4.12'),
     libecal_dep,
@@ -66,6 +67,7 @@ executable(
     config_file,
     gresource,
     'src/Application.vala',
+    'src/AssistantTools.vala',
     'src/Location.vala',
     'src/MainWindow.vala',
     'src/TaskModel.vala',

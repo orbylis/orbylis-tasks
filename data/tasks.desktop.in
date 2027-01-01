@@ -6,6 +6,7 @@ Icon=io.elementary.tasks
 Keywords=Todo;Reminders;
 Terminal=false
 Type=Application
+Implements=org.orbylis.AssistantTools1;
 StartupNotify=true
 Categories=Office;ProjectManagement;
 X-GNOME-UsesNotifications=true
